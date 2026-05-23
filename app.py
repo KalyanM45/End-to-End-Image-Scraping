@@ -73,12 +73,14 @@ def index():
                                         "wb",
                                 ) as f:
                                         f.write(image_data)
-                        client = pymongo.MongoClient(
-                                "mongodb+srv://kalyanmurapaka274:<password>@ineuron.3uqntxj.mongodb.net/?retryWrites=true&w=majority"
-                        )
-                        db = client['image_scrap']
-                        review_col = db['image_scrap_data']
-                        review_col.insert_many(img_data)
+                        mongo_uri = os.getenv("MONGO_URI")
+                        if mongo_uri:
+                                client = pymongo.MongoClient(mongo_uri)
+                                db = client['image_scrap']
+                                review_col = db['image_scrap_data']
+                                review_col.insert_many(img_data)
+                        else:
+                                logging.info("MONGO_URI not set; skipping MongoDB insert")
 
                         return "Images downloaded successfully, check your folder"
                 except Exception as e:
