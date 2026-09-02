@@ -61,3 +61,8 @@ Distributed under the GNU General Public License v3.0. See LICENSE.txt for more 
  # Acknowledgements
 
 I would like to extend my heartfelt gratitude to the entire Ineuron Team for their constant support, guidance, and expertise throughout the development of the "Image Scraper" project. Their dedication to providing high-quality education and resources has been instrumental in my growth as a developer.
+
+## Contribution
+
+This project is open for contributions and improvements.
+and ..
